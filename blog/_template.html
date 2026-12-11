@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post title — Nowshad Ahamed</title>
+<meta name="description" content="One-sentence summary of the post.">
+<meta property="og:title" content="Post title">
+<meta property="og:description" content="One-sentence summary of the post.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="../analytics.js"></script>
+<script src="../translate.js"></script>
+</head>
+<body>
+<nav class="topbar"><div class="inner">
+  <a class="brand" href="../" translate="no">Nowshad Ahamed</a>
+  <a href="./">Blog</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#contact">Contact</a>
+  <button type="button" id="tt" aria-label="Toggle dark mode">◐</button>
+</div></nav>
+<!--
+  HOW TO USE THIS TEMPLATE
+  1. Copy this file and rename it, e.g. my-new-post.html
+  2. Change the <title>, description, kicker, h1, date and body below
+  3. Add an entry to blog/posts.js with slug: "my-new-post"
+-->
+<main class="page">
+<p class="kicker">CATEGORY · TOPIC</p>
+<h1>Post title</h1>
+<div class="byline">By <a href="../">Nowshad Ahamed</a> · 1 January 2027 · 5 min read<div class="tags"><span>Tag</span></div></div>
+<article>
+<p>Opening paragraph.</p>
+<h2>Section heading</h2>
+<p>Text. Use <strong>bold</strong>, <em>italic</em>, <code>code</code>, lists and quotes:</p>
+<blockquote>A pull-quote.</blockquote>
+<div class="callout">A highlighted note.</div>
+</article>
+<div class="post-foot"><a href="./">← Back to all posts</a></div>
+</main>
+<footer>&copy; <span id="y"></span> Nowshad Ahamed · <a href="../">Home</a> · <a href="./">All posts</a></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('tt').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}};
+
+</script>
+</body>
+</html>

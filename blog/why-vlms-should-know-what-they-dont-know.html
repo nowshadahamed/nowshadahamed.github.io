@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Vision-Language Models Should Know What They Don't Know — Nowshad Ahamed</title>
+<meta name="description" content="A short introduction to confidence calibration in vision-language models and why skill-level self-awareness matters.">
+<meta property="og:title" content="Why Vision-Language Models Should Know What They Don't Know">
+<meta property="og:description" content="A short introduction to confidence calibration in vision-language models and why skill-level self-awareness matters.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="../analytics.js"></script>
+<script src="../translate.js"></script>
+</head>
+<body>
+<nav class="topbar"><div class="inner">
+  <a class="brand" href="../" translate="no">Nowshad Ahamed</a>
+  <a href="./">Blog</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#contact">Contact</a>
+  <button type="button" id="tt" aria-label="Toggle dark mode">◐</button>
+</div></nav>
+<main class="page">
+<p class="kicker">RESEARCH NOTE · CALIBRATION</p>
+<h1>Why Vision-Language Models Should Know What They Don't Know</h1>
+<div class="byline">By <a href="../">Nowshad Ahamed</a> · 1 December 2026 · 6 min read<div class="tags"><span>VLMs</span><span>Calibration</span><span>AI Safety</span></div></div>
+<article>
+<p>Vision-language models (VLMs) can describe images, answer questions about charts and read text from photos. They are
+impressive, but they share an uncomfortable habit: they answer just as fluently when they are wrong as when they are right.</p>
+
+<blockquote>A model that is 70% accurate and knows when it is in the other 30% can be more useful than one that is 85% accurate and never doubts itself.</blockquote>
+
+<h2>What is calibration?</h2>
+<p>A model is <strong>well calibrated</strong> when its stated confidence matches how often it is actually right. If we collect
+every answer a model gave with 80% confidence, about 80% of them should be correct. A common way to measure the gap is the
+<em>Expected Calibration Error (ECE)</em>: group predictions by confidence, then compare the average confidence with the
+accuracy in each group.</p>
+<p>Deep networks are often <em>over-confident</em>. Large multimodal models add a further problem: their "confidence" may come from
+token probabilities, from a number the model states in words, or from agreement across several sampled answers. These signals
+often disagree with one another.</p>
+
+<h2>One score is not enough</h2>
+<p>Most calibration work gives a model a single, global sense of how reliable it is. But a VLM is really a bundle of skills:
+counting objects, reading text, judging spatial relations, recognising fine-grained categories, reasoning over charts.
+A model may be excellent at reading text and poor at counting.</p>
+<p>If it reports the same confidence for both, users can't tell which answers to trust. This is the motivation behind
+<strong>operation-level self-awareness</strong>: can a model estimate its competence <em>for each kind of operation</em> a question
+requires, and adjust its confidence to match? This is the question we are exploring in our current work, <em>Skill-Conf</em>
+(manuscript in preparation).</p>
+
+<div class="callout"><strong>Why it matters in practice:</strong> in a medical, legal or safety-critical setting, a
+well-calibrated model can <em>defer</em> by sending low-confidence cases to a human expert. That only works if low confidence
+really does mean "likely wrong".</div>
+
+<h2>What good self-awareness enables</h2>
+<ul>
+  <li><strong>Selective prediction:</strong> answer when confident, abstain otherwise, and trade a little coverage for much higher reliability.</li>
+  <li><strong>Human–AI teamwork:</strong> experts spend their attention where the model is weakest.</li>
+  <li><strong>Targeted improvement:</strong> skill-level weaknesses tell us what data or training the model needs.</li>
+  <li><strong>Honest communication:</strong> an assistant that says "I'm not good at counting small objects" earns more lasting trust.</li>
+</ul>
+
+<h2>Open questions</h2>
+<p>How should we break a question into the skills it needs? Can a model's skill-level confidence hold up under distribution
+shift? And do explanations of <em>why</em> a model is unsure help users more than the number alone? These questions sit at the
+meeting point of calibration, explainability and AI safety, which is where I hope to spend my PhD.</p>
+
+</article>
+<div class="post-foot">
+  Thoughts or corrections? I'd be glad to hear from you: <a href="mailto:pdnowshadahamed@gmail.com">pdnowshadahamed@gmail.com</a>.<br>
+  <a href="./">← Back to all posts</a>
+</div>
+</main>
+<footer>&copy; <span id="y"></span> Nowshad Ahamed · <a href="../">Home</a> · <a href="./">All posts</a></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('tt').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}};
+
+</script>
+</body>
+</html>

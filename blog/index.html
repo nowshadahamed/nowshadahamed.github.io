@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog & Research Notes — Nowshad Ahamed</title>
+<meta name="description" content="Essays and research notes by Nowshad Ahamed on trustworthy AI, calibration and explainability.">
+<meta property="og:title" content="Blog & Research Notes">
+<meta property="og:description" content="Essays and research notes by Nowshad Ahamed on trustworthy AI, calibration and explainability.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="../analytics.js"></script>
+<script src="../translate.js"></script>
+<script src="posts.js"></script>
+</head>
+<body>
+<nav class="topbar"><div class="inner">
+  <a class="brand" href="../" translate="no">Nowshad Ahamed</a>
+  <a href="./">Blog</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#contact">Contact</a>
+  <button type="button" id="tt" aria-label="Toggle dark mode">◐</button>
+</div></nav>
+<main class="page">
+<p class="kicker">BLOG</p>
+<h1>Blog &amp; Research Notes</h1>
+<p class="byline">Plain-language essays on trustworthy AI, confidence calibration, explainability and the research process.</p>
+<ul class="post-list" id="list"></ul>
+</main>
+<footer>&copy; <span id="y"></span> Nowshad Ahamed · <a href="../">Home</a> · <a href="./">All posts</a></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('tt').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var ps=(window.BLOG_POSTS||[]).slice().sort(function(a,b){return b.date.localeCompare(a.date);});
+document.getElementById('list').innerHTML=ps.map(function(p){
+  var d=new Date(p.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  return '<li><span class="meta">'+d+' · '+esc(p.readTime)+'</span><h2><a href="'+esc(p.slug)+'.html">'+esc(p.title)+'</a></h2><p>'+esc(p.summary)+'</p><div class="tags">'+(p.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div></li>';
+}).join('');
+</script>
+</body>
+</html>

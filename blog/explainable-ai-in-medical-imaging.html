@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explainable AI in Medical Imaging: What Clinicians Actually Need — Nowshad Ahamed</title>
+<meta name="description" content="Notes on what explainability should mean for medical imaging models used by clinicians.">
+<meta property="og:title" content="Explainable AI in Medical Imaging: What Clinicians Actually Need">
+<meta property="og:description" content="Notes on what explainability should mean for medical imaging models used by clinicians.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script src="../analytics.js"></script>
+<script src="../translate.js"></script>
+</head>
+<body>
+<nav class="topbar"><div class="inner">
+  <a class="brand" href="../" translate="no">Nowshad Ahamed</a>
+  <a href="./">Blog</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#contact">Contact</a>
+  <button type="button" id="tt" aria-label="Toggle dark mode">◐</button>
+</div></nav>
+<main class="page">
+<p class="kicker">ESSAY · EXPLAINABLE AI</p>
+<h1>Explainable AI in Medical Imaging: What Clinicians Actually Need</h1>
+<div class="byline">By <a href="../">Nowshad Ahamed</a> · 15 November 2026 · 5 min read<div class="tags"><span>XAI</span><span>Medical Imaging</span><span>Trust</span></div></div>
+<article>
+<p>Deep learning models now match specialists on several narrow medical imaging tasks. Yet they are rarely trusted in
+routine clinical work. One reason is that they offer a prediction without a reason. Explainable AI (XAI) is meant to close
+that gap. But <em>what kind</em> of explanation actually helps?</p>
+
+<h2>The appeal and limits of heatmaps</h2>
+<p>The most common explanation in imaging is a saliency map, such as Grad-CAM, which highlights the pixels that most
+influenced the prediction. Heatmaps are intuitive and visually convincing. But research has repeatedly shown that some
+saliency methods change very little even when model weights are randomised. A map can <em>look</em> plausible without being
+faithful to what the model actually computed.</p>
+
+<blockquote>An explanation that is persuasive but unfaithful is worse than none: it gives false reassurance.</blockquote>
+
+<h2>Three things an explanation should do</h2>
+<ol>
+  <li><strong>Be faithful:</strong> reflect the model's real reasoning, not just a pleasing picture. Sanity checks and perturbation tests should be routine.</li>
+  <li><strong>Help catch errors:</strong> the real test is whether a clinician working with the explanation catches more of the model's mistakes than one working without it.</li>
+  <li><strong>Come with calibrated uncertainty:</strong> "the model looked here" is far more useful alongside "and it is only 55% sure".</li>
+</ol>
+
+<h2>Beyond pixels</h2>
+<p>Clinicians reason with concepts, not pixels: margins, density, symmetry, lesion size. Concept-based explanations and
+vision-language models that can <em>describe</em> findings in clinical language are promising directions. They need careful
+checks, though, because a fluent text explanation can hide errors even more effectively than a heatmap.</p>
+
+<div class="callout">My working view: trustworthy medical AI needs <strong>faithful explanations</strong>, <strong>calibrated
+confidence</strong> and <strong>evaluation with real users</strong>, all three together.</div>
+
+<h2>Where I want to contribute</h2>
+<p>Having worked on the operational side of US healthcare services, I have seen how much depends on reliable, auditable
+systems. I want to build and evaluate explainable imaging models that are tested not just on benchmarks, but on whether
+they make clinicians' decisions better and safer.</p>
+
+</article>
+<div class="post-foot">
+  Thoughts or corrections? I'd be glad to hear from you: <a href="mailto:pdnowshadahamed@gmail.com">pdnowshadahamed@gmail.com</a>.<br>
+  <a href="./">← Back to all posts</a>
+</div>
+</main>
+<footer>&copy; <span id="y"></span> Nowshad Ahamed · <a href="../">Home</a> · <a href="./">All posts</a></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('tt').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}};
+
+</script>
+</body>
+</html>
